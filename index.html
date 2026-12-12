@@ -416,6 +416,198 @@
         .hero .badge i {
             color: var(--accent-light);
         }
+
+        /* ============ PROFILE: GOLD PULSE + BLUE HEARTBEAT STRIP ============ */
+        .profile-wrap {
+            --pi: 170px;
+            position: relative;
+            width: var(--pi);
+            height: var(--pi);
+            margin: 0 auto;
+            z-index: 2;
+        }
+        .profile-wrap .profile-img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            animation: goldPulse 1.8s ease-out infinite;
+        }
+        .profile-wrap::before,
+        .profile-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 3px solid rgba(224, 184, 96, 0.85);
+            z-index: 1;
+            pointer-events: none;
+            animation: goldRing 2.4s ease-out infinite;
+        }
+        .profile-wrap::after { animation-delay: 1.2s; }
+        @keyframes goldPulse {
+            0%   { box-shadow: 0 0 0 0 rgba(224,184,96,.85), 0 0 22px 4px rgba(200,150,62,.55), 0 20px 50px rgba(0,0,0,.4); }
+            70%  { box-shadow: 0 0 0 26px rgba(224,184,96,0), 0 0 55px 14px rgba(224,184,96,.75), 0 20px 50px rgba(0,0,0,.4); }
+            100% { box-shadow: 0 0 0 0 rgba(224,184,96,0), 0 0 22px 4px rgba(200,150,62,.55), 0 20px 50px rgba(0,0,0,.4); }
+        }
+        @keyframes goldRing {
+            0%   { transform: scale(1);   opacity: .9; }
+            100% { transform: scale(1.75); opacity: 0; }
+        }
+        .pulse-strip {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 64px;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+        }
+        .pulse-strip::before { /* glowing base line */
+            content: '';
+            position: absolute;
+            left: 0; right: 0; top: 50%;
+            height: 3px;
+            transform: translateY(-50%);
+            background: linear-gradient(90deg, rgba(56,189,248,.15), rgba(56,189,248,.55), rgba(56,189,248,.15));
+            box-shadow: 0 0 14px 3px rgba(56,189,248,.45);
+            border-radius: 3px;
+        }
+        .pulse-strip::after { /* moving heartbeat, right -> left */
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='64' viewBox='0 0 220 64'%3E%3Cpath d='M0 32 H70 L80 32 L88 8 L98 56 L106 22 L112 32 H220' fill='none' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: 220px 64px;
+            filter: drop-shadow(0 0 6px rgba(56,189,248,.95)) drop-shadow(0 0 14px rgba(14,165,233,.7));
+            animation: pulseRTL 2.6s linear infinite;
+        }
+        @keyframes pulseRTL {
+            from { background-position-x: 0; }
+            to   { background-position-x: -220px; }
+        }
+
+        /* ============ BIO BANNER (typed text + golden radiant glow) ============ */
+        .bio-banner-section {
+            position: relative;
+            margin: 0;
+            padding: 70px 20px 78px;
+            z-index: 1;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 70% 55% at 50% 50%, rgba(224,184,96,.26) 0%, rgba(224,184,96,.10) 45%, transparent 75%),
+                radial-gradient(ellipse 45% 60% at 0% 100%, rgba(27,58,92,.16) 0%, transparent 70%),
+                radial-gradient(ellipse 45% 60% at 100% 0%, rgba(27,58,92,.16) 0%, transparent 70%),
+                linear-gradient(180deg, #f8fafc 0%, #eaf0f7 28%, #f6ecd6 62%, #f8fafc 100%);
+        }
+        .bio-banner-section::before,
+        .bio-banner-section::after { /* thin gold gradient rules marking the band */
+            content: '';
+            position: absolute;
+            left: 8%; right: 8%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(200,150,62,.85), rgba(224,184,96,1), rgba(200,150,62,.85), transparent);
+            box-shadow: 0 0 12px rgba(224,184,96,.6);
+        }
+        .bio-banner-section::before { top: 0; }
+        .bio-banner-section::after  { bottom: 0; }
+        .bio-banner {
+            position: relative;
+            border-radius: 22px;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 44px 36px;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(224,184,96,.16), transparent 55%),
+                linear-gradient(155deg, #0d1b2a 0%, #1b3a5c 48%, #13293d 72%, #2b2412 100%);
+            border: 1.5px solid rgba(224, 184, 96, .75);
+            overflow: visible;
+            isolation: isolate;
+            animation: bioGlow 3.2s ease-in-out infinite;
+        }
+        .bio-banner::before { /* radiant halo behind the card */
+            content: '';
+            position: absolute;
+            inset: -26px;
+            border-radius: 40px;
+            background: radial-gradient(ellipse at center, rgba(224,184,96,.50) 0%, rgba(200,150,62,.22) 45%, transparent 72%);
+            filter: blur(22px);
+            z-index: -1;
+            animation: bioHalo 3.2s ease-in-out infinite;
+        }
+        .bio-banner::after { /* soft inner golden light from the top */
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(ellipse at 50% 0%, rgba(224,184,96,.20), transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        @keyframes bioGlow {
+            0%,100% { box-shadow: 0 0 28px rgba(224,184,96,.45), 0 0 70px rgba(200,150,62,.28), 0 18px 50px rgba(0,0,0,.35); }
+            50%     { box-shadow: 0 0 48px rgba(224,184,96,.75), 0 0 110px rgba(200,150,62,.45), 0 18px 50px rgba(0,0,0,.35); }
+        }
+        @keyframes bioHalo {
+            0%,100% { opacity: .65; transform: scale(.98); }
+            50%     { opacity: 1;   transform: scale(1.03); }
+        }
+        .bio-banner h2 {
+            color: var(--accent-light);
+            font-size: 1.7rem;
+            font-weight: 900;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            text-shadow: 0 0 18px rgba(224,184,96,.35);
+        }
+        .bio-banner h2 i { color: var(--accent); margin-top: 8px; font-size: 1.4rem; }
+        .bio-banner p {
+            color: #e2e8f0;
+            font-size: 1.08rem;
+            line-height: 2.05;
+            margin-bottom: 12px;
+        }
+        .bio-banner p strong { color: var(--accent-light); }
+        .bio-banner.js-typing .bio-real {
+            position: absolute !important;
+            width: 1px; height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+        .bio-caret {
+            display: inline-block;
+            width: 3px;
+            height: 1.1em;
+            vertical-align: text-bottom;
+            margin: 0 3px;
+            background: var(--accent-light);
+            box-shadow: 0 0 8px rgba(224,184,96,.9);
+            animation: caretBlink .8s steps(1) infinite;
+        }
+        @keyframes caretBlink { 50% { opacity: 0; } }
+        @media (max-width: 768px) {
+            .profile-wrap { --pi: 130px; }
+            .pulse-strip { height: 48px; }
+            .pulse-strip::after { background-size: 165px 48px; animation-name: pulseRTLm; }
+            @keyframes pulseRTLm { from { background-position-x: 0; } to { background-position-x: -165px; } }
+            .bio-banner-section { padding: 48px 14px 54px; }
+            .bio-banner { padding: 30px 20px; border-radius: 18px; }
+            .bio-banner h2 { font-size: 1.25rem; }
+            .bio-banner h2 i { margin-top: 5px; font-size: 1.1rem; }
+            .bio-banner p { font-size: .98rem; line-height: 1.95; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .profile-wrap .profile-img, .profile-wrap::before, .profile-wrap::after,
+            .bio-banner, .bio-banner::before { animation: none; }
+        }
+
         /* ============ SLIDER ============ */
         .slider-section {
             max-width: 1000px;
@@ -1186,8 +1378,7 @@
                 font-size: 1.8rem;
             }
             .hero .profile-img {
-                width: 130px;
-                height: 130px;
+                /* size controlled by .profile-wrap */
             }
             .slider-wrapper {
                 height: 220px;
@@ -1268,8 +1459,11 @@
 
     <!-- ==================== HERO ==================== -->
     <section class="hero" id="home">
-        <img src="https://i.postimg.cc/NMWqB4LW/FB-IMG-1783377158550.jpg"
-        alt="دكتور محمد السعيد قطب (د. محمد قطب)" class="profile-img" loading="eager">
+        <div class="profile-wrap">
+            <div class="pulse-strip" aria-hidden="true"></div>
+            <img src="https://i.postimg.cc/NMWqB4LW/FB-IMG-1783377158550.jpg"
+            alt="دكتور محمد السعيد قطب (د. محمد قطب)" class="profile-img" loading="eager">
+        </div>
         <h1>د. محمد السعيد قطب <small style="display:block;font-size:.5em;font-weight:600">أكاديمية د. محمد قطب</small></h1>
         <p class="subtitle">للصحة النفسية والتدريب والاستشارات العلمية</p>
         <div class="badge-row">
@@ -1298,6 +1492,26 @@
             <span class="active" data-slide="0"></span>
             <span data-slide="1"></span>
             <span data-slide="2"></span>
+        </div>
+    </div>
+
+    <!-- ==================== BIO BANNER (من هو د. محمد قطب) ==================== -->
+    <div class="bio-banner-section" id="bio">
+        <div class="bio-banner">
+            <div class="bio-inner">
+                <div class="bio-real">
+                    <h2><i class="fas fa-user-tie"></i><span>من هو دكتور محمد السعيد قطب (د. محمد قطب)؟</span></h2>
+                    <p>
+                        عضو هيئة تدريس بجامعة شرق بورسعيد، ومدير مركز التدريب والاستشارات العلمية السابق.
+                        حاصل على العديد من الاعتمادات الأكاديمية في مجال الصحة النفسية والتدريب،
+                        ومؤلف كتاب <strong>"سيكولوجية المرأة"</strong> الذي لاقى اهتمامًا واسعًا في الأوساط العلمية.
+                    </p>
+                    <p>
+                        يمتلك خبرة تمتد لسنوات في تدريب وتأهيل الكوادر البشرية، وتقديم الاستشارات النفسية
+                        بأسلوب علمي يجمع بين النظرية والتطبيق العملي.
+                    </p>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1448,22 +1662,14 @@
         </div>
     </section>
 
+
+
     <!-- ==================== ABOUT DOCTOR ==================== -->
     <section class="section" id="about">
         <div class="container">
             <h2 class="section-title">عن الدكتور محمد السعيد قطب</h2>
             <p class="section-subtitle">مسيرة أكاديمية حافلة بالإنجازات</p>
             <div class="about-section">
-                <h3><i class="fas fa-user-tie"></i> من هو دكتور محمد السعيد قطب (د. محمد قطب)؟</h3>
-                <p>
-                    عضو هيئة تدريس بجامعة شرق بورسعيد، ومدير مركز التدريب والاستشارات العلمية السابق.
-                    حاصل على العديد من الاعتمادات الأكاديمية في مجال الصحة النفسية والتدريب،
-                    ومؤلف كتاب <strong>"سيكولوجية المرأة"</strong> الذي لاقى اهتمامًا واسعًا في الأوساط العلمية.
-                </p>
-                <p>
-                    يمتلك خبرة تمتد لسنوات في تدريب وتأهيل الكوادر البشرية، وتقديم الاستشارات النفسية
-                    بأسلوب علمي يجمع بين النظرية والتطبيق العملي.
-                </p>
                 <div class="about-highlights">
                     <div class="highlight-item">
                         <div class="num">+500</div>
@@ -1723,6 +1929,44 @@
                 }
             });
         });
-    </script>
+    
+    // ===== Bio banner: professional typewriter reveal =====
+    (function () {
+        var banner = document.querySelector('.bio-banner');
+        if (!banner) return;
+        var inner = banner.querySelector('.bio-inner');
+        var real = banner.querySelector('.bio-real');
+        var vis = document.createElement('div');
+        vis.className = 'bio-visual';
+        vis.setAttribute('aria-hidden', 'true');
+        vis.innerHTML = real.innerHTML;
+        inner.appendChild(vis);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { banner.classList.add('js-typing'); return; }
+        // collect text nodes, then blank them (real text stays in .bio-real for SEO / screen readers)
+        var nodes = [], w = document.createTreeWalker(vis, NodeFilter.SHOW_TEXT);
+        while (w.nextNode()) { if (w.currentNode.nodeValue.trim()) nodes.push({ n: w.currentNode, t: w.currentNode.nodeValue.replace(/\s+/g, ' ') }); }
+        banner.classList.add('js-typing');
+        var h = vis.offsetHeight; vis.style.minHeight = h + 'px';
+        nodes.forEach(function (o) { o.n.nodeValue = ''; });
+        var caret = document.createElement('span'); caret.className = 'bio-caret';
+        var started = false;
+        function type() {
+            var i = 0, c = 0;
+            (function step() {
+                if (i >= nodes.length) { caret.remove(); vis.style.minHeight = ''; return; }
+                var o = nodes[i];
+                o.n.nodeValue = o.t.slice(0, ++c);
+                o.n.parentNode.insertBefore(caret, o.n.nextSibling);
+                if (c >= o.t.length) { i++; c = 0; }
+                var ch = o.t.charAt(c - 1);
+                setTimeout(step, /[.،؟,]/.test(ch) ? 260 : 24);
+            })();
+        }
+        var io = new IntersectionObserver(function (e) {
+            if (e[0].isIntersecting && !started) { started = true; io.disconnect(); setTimeout(type, 350); }
+        }, { threshold: 0.35 });
+        io.observe(banner);
+    })();
+</script>
 </body>
 </html>
